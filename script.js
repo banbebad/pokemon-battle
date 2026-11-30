@@ -4,9 +4,6 @@ const battleLog = document.getElementById("battle-log")
 const firstPokemon = document.getElementById("pokemon1")
 const secondPokemon = document.getElementById("pokemon2")
 
-
-
-
 function showMessage(message) {
     messageBox.textContent = message;
 }
@@ -35,7 +32,7 @@ form.addEventListener('submit', (event)=> {
 async function fetchData(pokemon) {
     const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon}`);
     if (!response.ok) {
-        throw new Error(`${pokemon} not found.`);
+        throw new Error(`"${pokemon}" not found.`);
       }
     return response.json();
 }
@@ -46,8 +43,7 @@ async function battle(poke1, poke2) {
         const p1 = await fetchData(poke1);
         const p2 = await fetchData(poke2);
         logBattle(p1, p2)
-
-        showMessage("Battle added");
+        showMessage('')
     } catch (error) {
         if (error.message.endsWith("not found.")) {
             showMessage(error.message);
@@ -60,18 +56,70 @@ async function battle(poke1, poke2) {
 
 function logBattle(poke1, poke2) {
     const battle = document.createElement("div");
-    battle.className = "battle"
-    const result = document.createElement("h2");
-    result.textContent = `${poke1.name} vs ${poke2.name}`
+    battle.className = "battle";
+    const result = document.createElement("h1")
 
+    const p1_stats = totalStats(poke1);
+    const p2_stats = totalStats(poke2);
+    let win1 = false
+    let win2 = false
+    
+    if (p1_stats === p2_stats) {
+        result.textContent = "It's a tie!"
+    } else if (p1_stats > p2_stats) {
+        result.textContent = `${poke1.name} wins!`
+        win1 = true
+    } else {
+        result.textContent = `${poke2.name} wins!`
+        win2 = true
+    }    
+    
     const remove = document.createElement("button");
     remove.textContent = "Remove";
+    remove.id = "remove"
     battle.appendChild(result)
+    battle.appendChild(displayPokemon(poke1, win1))
+    battle.appendChild(displayPokemon(poke2, win2))
     battle.appendChild(remove);
     battleLog.appendChild(battle);
-    battleLog.style.visibility = "visible";
+
 }
 
-function displayPokemon(poke1, poke2) {
+function totalStats(pokemon) {
+    let total = 0;
+    for (const val of pokemon.stats) {
+        total += val.base_stat;
+    }
+    return total;
+}
+function displayPokemon(pokemon, win) {
+   const display = document.createElement("div");
+   display.className = "pokemon-display";
+   
+   const image = document.createElement("img");
+   image.setAttribute("src", pokemon.sprites.front_default);
+   image.setAttribute("alt", pokemon.name);
+   const name = document.createElement("h3")
+   if (win) {
+    name.style.color = "green"
+   }
+
+   const stats = document.createElement("p")
+   name.textContent = pokemon.name;
+
+   const types = document.createElement("p")
+   types.textContent = `Type: ${get_types(pokemon)}`
+   stats.textContent = `Total stats: ${totalStats(pokemon)}`
+   display.appendChild(image);
+   display.appendChild(name);
+   display.appendChild(types);
+   display.appendChild(stats);
+
+   return display;    
     
+}
+
+function get_types(pokemon) {
+    return pokemon.types.map((poke) => poke.type.name).join(", ")
+
 }
