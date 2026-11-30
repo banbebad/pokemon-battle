@@ -3,6 +3,7 @@ const messageBox = document.getElementById("messageBox")
 const battleLog = document.getElementById("battle-log")
 const firstPokemon = document.getElementById("pokemon1")
 const secondPokemon = document.getElementById("pokemon2")
+const counter = document.getElementById("count")
 
 function showMessage(message) {
     messageBox.textContent = message;
@@ -82,6 +83,7 @@ function logBattle(poke1, poke2) {
     battle.appendChild(displayPokemon(poke2, win2))
     battle.appendChild(remove);
     battleLog.appendChild(battle);
+    countBattles();
 
 }
 
@@ -108,7 +110,7 @@ function displayPokemon(pokemon, win) {
    name.textContent = pokemon.name;
 
    const types = document.createElement("p")
-   types.textContent = `Type: ${get_types(pokemon)}`
+   types.textContent = `Type: ${getTypes(pokemon)}`
    stats.textContent = `Total stats: ${totalStats(pokemon)}`
    display.appendChild(image);
    display.appendChild(name);
@@ -119,7 +121,13 @@ function displayPokemon(pokemon, win) {
     
 }
 
-function get_types(pokemon) {
+function getTypes(pokemon) {
     return pokemon.types.map((poke) => poke.type.name).join(", ")
 
+}
+
+function countBattles() {
+    const count = document.querySelectorAll(".battle").length
+    counter.textContent = `Battle count: ${count}`
+    
 }
