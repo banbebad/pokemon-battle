@@ -5,21 +5,26 @@
     <meta charset="UTF-8">
     <title>Pokemon Battle</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
   </head>
   <body>
     <h1>Pokemon Battle</h1>
     <form id="pokemonForm">
-        <label for="name">Name:</label>
+        <label for="pokemon1">Name:</label>
         <input type="text" id="pokemon1" name="pokemon" placeholder="First Pokemon">
 
-        <label for="name">Name:</label>
+        <label for="pokemon2">Name:</label>
         <input type="text" id="pokemon2" name="pokemon" placeholder="Second Pokemon">
 
         <button type="submit">Battle!</button>
     </form>
-    <div id="messageBox" class="messageBox">
+    <div id="messageBox" class="border">
         <p></p>
     </div>
-    <script src="script.js"></script>
+    <p id="count"></p>
+    
+    <div id="battle-log">
+
+    </div>    
   </body>
 </html>
