@@ -4,6 +4,8 @@ const battleLog = document.getElementById("battle-log")
 const firstPokemon = document.getElementById("pokemon1")
 const secondPokemon = document.getElementById("pokemon2")
 const counter = document.getElementById("count")
+const clearAll = document.getElementById("clear-all")
+
 
 function showMessage(message) {
     messageBox.textContent = message;
@@ -77,6 +79,7 @@ function logBattle(poke1, poke2) {
     
     const remove = document.createElement("button");
     remove.textContent = "Remove";
+    remove.type = "button"
     remove.id = "remove"
     battle.appendChild(result)
     battle.appendChild(displayPokemon(poke1, win1))
@@ -131,3 +134,16 @@ function countBattles() {
     counter.textContent = `Battle count: ${count}`
     
 }
+
+battleLog.addEventListener('click', (event) => {
+    const button = event.target.closest("#remove");
+    if (button) {
+        button.closest('.battle').remove();
+    countBattles();
+    }
+});
+
+clearAll.addEventListener('click', () => {
+    document.querySelectorAll('.battle').forEach((e) => e.remove());
+    countBattles();
+});

@@ -47,6 +47,18 @@ form {
     justify-self: center;
 }
 
+#bar {
+    display: flex;
+
+}
+
 #remove {
     margin-top: auto;
 }
+
+#clear-all {
+    margin-left: auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
