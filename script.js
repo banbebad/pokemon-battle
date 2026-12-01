@@ -11,6 +11,11 @@ function showMessage(message) {
     messageBox.textContent = message;
 }
 
+function resetInput() {
+    firstPokemon.value = "";
+    secondPokemon.value = "";
+}
+
 form.addEventListener('submit', (event)=> {
     event.preventDefault();
     
@@ -24,8 +29,7 @@ form.addEventListener('submit', (event)=> {
     }else if (poke1 === poke2) {
         showMessage('Must choose two different Pokemon!')
     } else {
-        firstPokemon.value = "";
-        secondPokemon.value = "";
+        resetInput();
         battle(poke1,poke2)
     }
 
@@ -51,7 +55,7 @@ async function battle(poke1, poke2) {
         if (error.message.endsWith("not found.")) {
             showMessage(error.message);
         } else {
-            showMessage("Error")
+            showMessage("PokeAPI couldn't be reached")
         }
     }
     
@@ -131,7 +135,7 @@ function getTypes(pokemon) {
 
 function countBattles() {
     const count = document.querySelectorAll(".battle").length
-    counter.textContent = `Battle count: ${count}`
+    counter.textContent = `${count} Battles`
     
 }
 
@@ -146,4 +150,6 @@ battleLog.addEventListener('click', (event) => {
 clearAll.addEventListener('click', () => {
     document.querySelectorAll('.battle').forEach((e) => e.remove());
     countBattles();
+    showMessage("")
+    resetInput();
 });
